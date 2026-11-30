@@ -1,12 +1,12 @@
 # DVA Navigator
 
-Aplicativo educacional independente em português para AWS Certified Developer – Associate (DVA-C03). O piloto inclui 800 questões originais e funciona offline após o primeiro carregamento completo.
+Aplicativo educacional independente em português para AWS Certified Developer – Associate (DVA-C03). A versão 1.0.1 inclui 800 questões originais e funciona offline após o primeiro carregamento completo.
 
-**[Abrir o piloto instalável](https://giancarlo-23-gc.github.io/dva-c03-navigator/)**
+**[Abrir e instalar o DVA Navigator](https://giancarlo-23-gc.github.io/dva-c03-navigator/)**
 
 ## Instalação
 
-- **Android** — no Chrome, abra o menu e escolha **Instalar app** ou **Adicionar à tela inicial**.
+- **Android** — no Chrome, abra o menu e escolha **Instalar**.
 - **iPhone** — no Safari, use **Compartilhar → Adicionar à Tela de Início** e ative **Abrir como App da Web** quando disponível.
 - **Computador** — no Chrome ou Edge, use a opção **Instalar** na barra de endereço ou no menu do navegador.
 
@@ -18,8 +18,8 @@ Use [Issues](https://github.com/giancarlo-23-gc/dva-c03-navigator/issues) para r
 
 Revise seu relato antes de publicar: Issues são públicas. Não envie credenciais, dados pessoais ou seu arquivo de progresso completo.
 
-## Versão final
+## Versão 1.0.1
 
-A revisão independente dos itens e a avaliação das respostas do piloto seguem em andamento. O código-fonte e a curadoria são mantidos em um repositório privado separado.
+As questões passaram por autorrevisão técnica com fontes oficiais. O código-fonte e a curadoria são mantidos em um repositório privado separado. Quem já usa o app pelo endereço público mantém o histórico ao aceitar a atualização.
 
 Projeto independente, sem afiliação ou endosso da AWS. Nomes e marcas pertencem aos respectivos titulares.
