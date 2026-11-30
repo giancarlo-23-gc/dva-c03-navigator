@@ -1,10 +1,16 @@
-/* 16596e6d2bbe2a12 and ["./THIRD-PARTY-NOTICES.md","./assets/index-C2Hi2bxL.css","./assets/index-CwhgcOvW.js","./assets/question-bank-BYj2dljq.js","./assets/question-bank-CMQIgazm.js","./assets/question-bank-DB1MPuJp.js","./assets/question-bank-DMEsK5TD.js","./assets/question-bank-DlGDkPzt.js","./assets/question-bank-DyTWa8sR.js","./assets/question-bank-kIKMChBu.js","./assets/question-bank-pwMLXw3u.js","./assets/question-bank-xoVmYDQ0.js","./assets/rolldown-runtime-WkwZ5CU-.js","./assets/vendor-BKIcwJmT.js","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./manifest.webmanifest"] are replaced by the build. Never use another simulator's cache. */
+/* The build embeds the cache version, file list, and HTML integrity. */
 const PREFIX = "dva-navigator-cache:" + self.registration.scope + ":";
-const CACHE = PREFIX + "16596e6d2bbe2a12";
-const FILES = ["./THIRD-PARTY-NOTICES.md","./assets/index-C2Hi2bxL.css","./assets/index-CwhgcOvW.js","./assets/question-bank-BYj2dljq.js","./assets/question-bank-CMQIgazm.js","./assets/question-bank-DB1MPuJp.js","./assets/question-bank-DMEsK5TD.js","./assets/question-bank-DlGDkPzt.js","./assets/question-bank-DyTWa8sR.js","./assets/question-bank-kIKMChBu.js","./assets/question-bank-pwMLXw3u.js","./assets/question-bank-xoVmYDQ0.js","./assets/rolldown-runtime-WkwZ5CU-.js","./assets/vendor-BKIcwJmT.js","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./manifest.webmanifest"];
+const CACHE = PREFIX + "69f14c81f30cb852";
+const FILES = ["./THIRD-PARTY-NOTICES.md","./assets/index-C2Hi2bxL.css","./assets/index-Dnz6PoMv.js","./assets/question-bank-BYj2dljq.js","./assets/question-bank-CMQIgazm.js","./assets/question-bank-DB1MPuJp.js","./assets/question-bank-DMEsK5TD.js","./assets/question-bank-DlGDkPzt.js","./assets/question-bank-DyTWa8sR.js","./assets/question-bank-kIKMChBu.js","./assets/question-bank-pwMLXw3u.js","./assets/question-bank-xoVmYDQ0.js","./assets/rolldown-runtime-WkwZ5CU-.js","./assets/vendor-BKIcwJmT.js","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./manifest.webmanifest"];
+const SHELL_INTEGRITY = "sha256-htbHzpCVfq9dt1PZyC2iddtt6I5+ehGWKLdEnGZDNLM=";
 const base = new URL(self.registration.scope);
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  const requests = FILES.map((file) => new Request(new URL(file, base), {
+    cache: "reload",
+    integrity: file === "./index.html" ? SHELL_INTEGRITY : "",
+  }));
+  // Um HTML de outro build cancela a instalação e mantém o worker ativo.
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
