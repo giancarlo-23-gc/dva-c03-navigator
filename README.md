@@ -1,8 +1,16 @@
 # DVA Navigator
 
-Espaço público de feedback e futura distribuição do **DVA Navigator**, aplicativo educacional independente para AWS Certified Developer – Associate (DVA-C03), em português.
+Aplicativo educacional independente em português para AWS Certified Developer – Associate (DVA-C03). O piloto inclui 800 questões originais e funciona offline após o primeiro carregamento completo.
 
-**Em desenvolvimento. A versão final e o site instalável ainda não foram publicados.** O código-fonte e a curadoria são mantidos em um repositório privado separado. Este repositório contém apenas a documentação pública e os modelos de feedback nesta etapa.
+**[Abrir o piloto instalável](https://giancarlo-23-gc.github.io/dva-c03-navigator/)**
+
+## Instalação
+
+- **Android** — no Chrome, abra o menu e escolha **Instalar app** ou **Adicionar à tela inicial**.
+- **iPhone** — no Safari, use **Compartilhar → Adicionar à Tela de Início** e ative **Abrir como App da Web** quando disponível.
+- **Computador** — no Chrome ou Edge, use a opção **Instalar** na barra de endereço ou no menu do navegador.
+
+O progresso fica no navegador. Para levá-lo a outro aparelho ou da prévia local ao site, exporte o backup na origem e importe no destino.
 
 ## Enviar feedback
 
@@ -10,8 +18,8 @@ Use [Issues](https://github.com/giancarlo-23-gc/dva-c03-navigator/issues) para r
 
 Revise seu relato antes de publicar: Issues são públicas. Não envie credenciais, dados pessoais ou seu arquivo de progresso completo.
 
-## Publicação
+## Versão final
 
-A distribuição do aplicativo depende da conclusão do banco de 800 questões originais, da revisão editorial e documental, das verificações técnicas e da conferência do destino publicado. A existência deste repositório não significa que esses critérios já foram atendidos.
+A revisão independente dos itens e a avaliação das respostas do piloto seguem em andamento. O código-fonte e a curadoria são mantidos em um repositório privado separado.
 
 Projeto independente, sem afiliação ou endosso da AWS. Nomes e marcas pertencem aos respectivos titulares.
