@@ -1,15 +1,16 @@
-/* The build embeds the cache version, file list, and HTML integrity. */
+/* The build embeds the cache version, file paths and SHA-256 digests. */
 const PREFIX = "dva-navigator-cache:" + self.registration.scope + ":";
-const CACHE = PREFIX + "69f14c81f30cb852";
-const FILES = ["./THIRD-PARTY-NOTICES.md","./assets/index-C2Hi2bxL.css","./assets/index-Dnz6PoMv.js","./assets/question-bank-BYj2dljq.js","./assets/question-bank-CMQIgazm.js","./assets/question-bank-DB1MPuJp.js","./assets/question-bank-DMEsK5TD.js","./assets/question-bank-DlGDkPzt.js","./assets/question-bank-DyTWa8sR.js","./assets/question-bank-kIKMChBu.js","./assets/question-bank-pwMLXw3u.js","./assets/question-bank-xoVmYDQ0.js","./assets/rolldown-runtime-WkwZ5CU-.js","./assets/vendor-BKIcwJmT.js","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./manifest.webmanifest"];
-const SHELL_INTEGRITY = "sha256-htbHzpCVfq9dt1PZyC2iddtt6I5+ehGWKLdEnGZDNLM=";
+const CACHE = PREFIX + "958fd66cc3ddb054";
+const FILES = {"./THIRD-PARTY-NOTICES.md":"sha256-vd15xrfQVnj17k1Y+eob95aFN/z6on3is1prgk7X32g=","./assets/index-BYSNLoR4.js":"sha256-0CWqelJVprDsHzRJCAROTT8Nd1hvLdGzNnc+1+3vz30=","./assets/index-C2Hi2bxL.css":"sha256-jiJ4UMx/4o28jHbLqiRiajskklOoKLvvJ+kyV5e8Jbo=","./assets/question-bank-C3L93hVA.js":"sha256-j70TNpn++/be7rxSkY9MMSXhS0O1yhPPBIL4gI9hZFI=","./assets/question-bank-CMQIgazm.js":"sha256-k5KPb8awk/fC5Tk1DO8p8kCwFFvrWL+RpcWyPUvlPqY=","./assets/question-bank-DB1MPuJp.js":"sha256-Mie2eI5JIcy+SC0UTuEO3qHkL+NTRodXS6dOjtr3ids=","./assets/question-bank-DMEsK5TD.js":"sha256-yr8E8EycJ62HHTcFMNLxAgYo0qb6/+cpwSRQlJ7YFuA=","./assets/question-bank-Do14PGkL.js":"sha256-yLWQAb70Wnw3vo21d/0LaR0QoyEN6Gvp/SOU7/fOzxU=","./assets/question-bank-DylXG6pp.js":"sha256-mPv7GvQxpHxWuCN0qGCy0+WnLza+FNyM3vAeTXi74Y0=","./assets/question-bank-kIKMChBu.js":"sha256-4vJzIyXwcxxFUaSOo0tPzy1PuIjZR5YJmxokA0eZbN4=","./assets/question-bank-pwMLXw3u.js":"sha256-CvctnhFRXZn1e6BCKsfDU+SxDaOcesEagf4J+D2ZBIc=","./assets/question-bank-xoVmYDQ0.js":"sha256-Kl619Pqezp02erZbL8lhKmTGsbIZ6MKfrTXXpLlNVn8=","./assets/rolldown-runtime-WkwZ5CU-.js":"sha256-JinyrTy3WlfZjeaXEn9a99d371crvN+m486PQ4zUUn4=","./assets/vendor-BKIcwJmT.js":"sha256-e/ZFNP9khq6LVWucHI2eCz4K3/A7WwM25A+1PJB/DWU=","./icon-192.png":"sha256-VsiPJMsEIWR0HwyuPCGtxAk/Gz097BHMi2Uzbt+M5Jg=","./icon-512.png":"sha256-1eVRtCSAB92I2UL7LhfkyFIFIjgjj71ksVE7Ee5zGEk=","./icon.svg":"sha256-6xt36vlLTdeiN5mv9Mk8X+QSEuoxm8Ok/a0DHP21NvU=","./index.html":"sha256-KRKQPKhBUGHX9CWpNKsquqN2z9/FM5qsIp5YMYDkSvk=","./manifest.webmanifest":"sha256-3Ncr/GUMuJPdCxdp1FR1j32FohMGLHddihX5iHqbJLI="};
 const base = new URL(self.registration.scope);
 self.addEventListener("install", (event) => {
-  const requests = FILES.map((file) => new Request(new URL(file, base), {
+  const requests = Object.entries(FILES).map(([file, integrity]) => new Request(new URL(file, base), {
     cache: "reload",
-    integrity: file === "./index.html" ? SHELL_INTEGRITY : "",
+    redirect: "error",
+    mode: "same-origin",
+    integrity,
   }));
-  // Um HTML de outro build cancela a instalação e mantém o worker ativo.
+  // Um arquivo de outro build cancela a instalação e mantém o worker ativo.
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
 });
 self.addEventListener("activate", (event) => {
